@@ -18,7 +18,7 @@ class SimpleNet(nn.Module):
 
 # Load the saved model
 model = SimpleNet()
-model.load_state_dict(torch.load("simple_model.pth"))
+model.load_state_dict(torch.load("simple_model.pth", map_location=torch.device("cpu")))
 model.eval()
 
 st.title("Iris Flower Classifier 🌸")
@@ -34,4 +34,5 @@ if st.button("Predict"):
     input_data = torch.FloatTensor([[s_length, s_width, p_length, p_width]])
     prediction = torch.argmax(model(input_data), dim=1).item()
     flower_types = ['Setosa', 'Versicolor', 'Virginica']
+
     st.success(f"The predicted flower is: **{flower_types[prediction]}**")
